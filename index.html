@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Welcome to Frosty Delights, the premium destination for artisanal ice cream.">
+    <title>Frosty Delights | Artisanal Ice Cream</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Firebase SDK (Modular) -->
+    <script type="importmap">
+    {
+      "imports": {
+        "firebase/app": "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js",
+        "firebase/firestore": "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js",
+        "firebase/database": "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js"
+      }
+    }
+    </script>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-ice-cream"></i>
+            <span>Frosty Delights</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#flavors">Flavors</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="cart-icon" id="cart-icon">
+            <i class="fa-solid fa-basket-shopping"></i>
+            <span class="cart-count">0</span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Taste the <span class="highlight">Magic</span> <br> in Every Scoop.</h1>
+            <p>Experience artisanal, hand-crafted ice cream made with premium natural ingredients and love. Treat
+                yourself to a moment of pure bliss.</p>
+            <div class="hero-buttons">
+                <a href="#flavors" class="btn btn-primary">Our Flavors</a>
+                <a href="#about" class="btn btn-secondary">Our Story</a>
+            </div>
+        </div>
+        <div class="hero-image-container">
+            <!-- Decorative blobs behind image -->
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <img src="assets/strawberry.png" alt="Delicious Strawberry Ice Cream" class="hero-img floating"
+                id="hero-main-img">
+        </div>
+    </section>
+
+    <!-- Flavors Section -->
+    <section id="flavors" class="flavors">
+        <div class="section-title">
+            <h2>Our Signature Flavors</h2>
+            <p>Crafted to perfection, loved by everyone.</p>
+        </div>
+
+        <div class="flavor-grid">
+            <!-- Flavor Card 1 -->
+            <div class="flavor-card glass">
+                <div class="card-img-wrapper">
+                    <img src="assets/strawberry.png" alt="Strawberry Bliss">
+                </div>
+                <div class="card-info">
+                    <h3>Strawberry Bliss</h3>
+                    <p class="desc">Freshly picked strawberries blended into creamy perfection.</p>
+                    <div class="card-bottom">
+                        <span class="price">$5.50</span>
+                        <button class="add-to-cart-btn" data-flavor="Strawberry Bliss"><i
+                                class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flavor Card 2 -->
+            <div class="flavor-card glass">
+                <div class="card-img-wrapper">
+                    <img src="assets/mint.png" alt="Mint Choco Chip">
+                </div>
+                <div class="card-info">
+                    <h3>Mint Choco Chip</h3>
+                    <p class="desc">Refreshing mint infused with dark Belgian chocolate chips.</p>
+                    <div class="card-bottom">
+                        <span class="price">$5.50</span>
+                        <button class="add-to-cart-btn" data-flavor="Mint Choco Chip"><i
+                                class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flavor Card 3 -->
+            <div class="flavor-card glass">
+                <div class="card-img-wrapper">
+                    <img src="assets/mango.png" alt="Mango Sorbet">
+                </div>
+                <div class="card-info">
+                    <h3>Mango Sorbet</h3>
+                    <p class="desc">A tropical dairy-free delight made with ripe Alphonso mangoes.</p>
+                    <div class="card-bottom">
+                        <span class="price">$6.00</span>
+                        <button class="add-to-cart-btn" data-flavor="Mango Sorbet"><i
+                                class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="about-container">
+            <div class="about-image">
+                <div class="glass-orb"></div>
+                <img src="assets/about_cone.png" alt="Multi-scoop ice cream cone" class="about-img floating">
+            </div>
+            <div class="about-content">
+                <div class="section-title" style="text-align: left; margin-bottom: 20px;">
+                    <h2>Our <span class="highlight">Story</span></h2>
+                </div>
+                <p>It all started in a small kitchen with a big dream: to create the most honest, delicious ice cream
+                    the world has ever tasted. At Frosty Delights, we believe that every scoop tells a story of passion,
+                    quality, and joy.</p>
+                <p>We source only the finest, all-natural ingredients—from premium Belgian chocolates to fresh,
+                    hand-picked seasonal fruits. Our artisanal process ensures that every batch is churned to creamy
+                    perfection, without any artificial preservatives or colors.</p>
+                <p>Whether you're celebrating a special moment or just need a sweet escape, we are here to sprinkle a
+                    little happiness into your day. Come taste the magic, one scoop at a time.</p>
+                <a href="#contact" class="btn btn-secondary" style="margin-top: 20px;">Get in Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Banner Section -->
+    <section class="promotional-banner">
+        <div class="banner-content">
+            <h2>Summer Special Offer!</h2>
+            <p>Get 20% off your entire order this weekend. Use code: <strong>SUMMERVIBES</strong></p>
+            <button class="btn btn-primary banner-btn">Claim Offer</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <i class="fa-solid fa-ice-cream"></i>
+                    <span>Frosty Delights</span>
+                </div>
+                <p>Spreading happiness, one scoop at a time since 2024.</p>
+                <div class="socials">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#flavors">Flavors</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p><i class="fa-solid fa-location-dot"></i> 123 Sweet Street, Sugar Town</p>
+                <p><i class="fa-solid fa-envelope"></i> hello@frostydelights.com</p>
+                <p><i class="fa-solid fa-phone"></i> (555) 123-4567</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Frosty Delights. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-message">Item added to cart!</span>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal-overlay">
+        <div class="cart-modal-content glass">
+            <div class="cart-header">
+                <h2>Your Basket</h2>
+                <button id="close-cart-btn" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="cart-body">
+                <!-- Cart items will be injected here dynamically -->
+                <div id="cart-items-container" class="cart-items-list">
+                    <!-- Example empty state -->
+                    <div class="empty-cart-message" id="empty-cart-msg">Your basket is empty.</div>
+                </div>
+            </div>
+
+            <div class="cart-footer">
+                <div class="coupon-container">
+                    <input type="text" id="coupon-input" placeholder="Promo code (SUMMERVIBES)">
+                    <button class="btn btn-secondary apply-coupon-btn" id="apply-coupon-btn">Apply</button>
+                </div>
+                <div class="cart-summary">
+                    <div class="summary-line">
+                        <span>Items:</span>
+                        <span id="cart-total-items">0</span>
+                    </div>
+                    <div class="summary-line" id="discount-line" style="display: none; color: var(--accent-color);">
+                        <span>Discount (20%):</span>
+                        <span id="cart-discount-amount">-$0.00</span>
+                    </div>
+                    <div class="summary-line total">
+                        <span>Total:</span>
+                        <span id="cart-total-price">$0.00</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary checkout-btn" id="checkout-btn" disabled>Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
